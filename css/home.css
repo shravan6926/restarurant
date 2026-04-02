@@ -1,0 +1,323 @@
+/* =============================================
+   home.css — Home page specific styles
+   ============================================= */
+
+/* ── HERO SECTION ── */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a1f0a 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, #1a0f05 0%, transparent 50%),
+    var(--bg);
+  padding: 60px 24px;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212,168,67,.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(212,168,67,.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 720px; }
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(212,168,67,.12);
+  border: 1px solid rgba(212,168,67,.3);
+  color: var(--gold);
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  display: block;
+}
+.stat-label { color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ── ABOUT SECTION ── */
+.about-section {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-badge {
+  display: inline-block;
+  background: rgba(212,168,67,.1);
+  color: var(--gold);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(212,168,67,.2);
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+.about-text h2 span { color: var(--gold); font-style: italic; }
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 14px;
+  font-size: .95rem;
+}
+
+.about-features { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.feature-icon { font-size: 1.5rem; flex-shrink: 0; }
+.feature-title { font-weight: 500; font-size: .9rem; margin-bottom: 3px; }
+.feature-desc { color: var(--muted); font-size: .8rem; }
+
+.about-image-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.info-card-icon { font-size: 1.8rem; }
+.info-card-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; }
+.info-card-value { font-size: .95rem; font-weight: 500; margin-top: 2px; }
+
+/* ── MENU SECTION (home preview) ── */
+.menu-preview-section {
+  padding: 80px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.menu-preview-inner { max-width: 1100px; margin: 0 auto; }
+.menu-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.menu-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-preview-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.menu-preview-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+.menu-card-thumb {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  background: var(--bg);
+}
+.menu-card-info { padding: 16px; }
+.menu-card-name { font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+.menu-card-cat  { color: var(--muted); font-size: .78rem; }
+.menu-card-price{ color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; margin-top: 8px; }
+
+/* ── CHEF SECTION ── */
+.chef-section {
+  padding: 80px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.chef-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  transition: border-color .2s, transform .2s;
+}
+.chef-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+.chef-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  margin: 0 auto 16px;
+}
+.chef-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.chef-role {
+  color: var(--gold);
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+.chef-bio { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.chef-speciality {
+  margin-top: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.chef-speciality span { color: var(--gold); font-weight: 500; }
+
+/* ── LOCATION SECTION ── */
+.location-section {
+  padding: 80px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.location-inner { max-width: 1100px; margin: 0 auto; }
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-top: 40px;
+}
+.location-details { display: flex; flex-direction: column; gap: 16px; }
+.location-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.location-item-icon { font-size: 1.6rem; flex-shrink: 0; }
+.location-item-label { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.location-item-value { font-size: .95rem; font-weight: 500; line-height: 1.5; }
+
+.map-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.map-box .map-icon { font-size: 3rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .about-grid     { grid-template-columns: 1fr; }
+  .menu-cards-row { grid-template-columns: 1fr 1fr; }
+  .chef-grid      { grid-template-columns: 1fr 1fr; }
+  .location-grid  { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .menu-cards-row { grid-template-columns: 1fr; }
+  .chef-grid      { grid-template-columns: 1fr; }
+  .hero-stats     { gap: 24px; }
+}

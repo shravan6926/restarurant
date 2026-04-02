@@ -1,0 +1,263 @@
+/* =============================================
+   chef.css — Chef login & dashboard styles
+   ============================================= */
+
+/* ── PIN LOGIN PAGE ── */
+.chef-login-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.login-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 44px 36px;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-icon { font-size: 3rem; margin-bottom: 16px; }
+
+.login-box h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.login-box p { color: var(--muted); font-size: .85rem; margin-bottom: 28px; }
+
+/* PIN dots */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.pin-dot {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  transition: all .15s;
+}
+.pin-dot.filled { background: var(--gold); border-color: var(--gold); }
+.pin-dot.error  { background: var(--red);  border-color: var(--red); animation: shake .35s; }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+/* PIN grid */
+.pin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 260px;
+  margin: 0 auto;
+}
+.pin-btn {
+  height: 68px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all .15s;
+}
+.pin-btn:hover  { border-color: var(--gold); color: var(--gold); }
+.pin-btn:active { transform: scale(.93); background: var(--bg); }
+.pin-btn.clear  { color: var(--muted); font-size: 1.1rem; }
+.pin-btn.enter  {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.pin-btn.enter:hover { background: var(--gold-light); }
+
+.pin-error {
+  color: #ef5350;
+  font-size: .82rem;
+  margin-top: 16px;
+  min-height: 22px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: .8rem;
+  cursor: pointer;
+  transition: color .2s;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.back-link:hover { color: var(--gold); }
+
+/* ── CHEF DASHBOARD ── */
+.chef-dashboard { display: none; }
+.chef-dashboard.active { display: block; }
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+.dashboard-controls { display: flex; gap: 10px; align-items: center; }
+
+.live-badge {
+  background: #0d3320;
+  color: #4caf50;
+  border: 1px solid #4caf50;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: .75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: livePulse 1.5s infinite;
+}
+@keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+.logout-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .8rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .2s;
+}
+.logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── ORDER FILTERS ── */
+.order-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.order-filter-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .8rem;
+  transition: all .2s;
+}
+.order-filter-btn.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 500; }
+
+/* ── ORDER TICKETS ── */
+.orders-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--muted);
+}
+.orders-empty .empty-icon { font-size: 3rem; margin-bottom: 14px; }
+
+.order-ticket {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  animation: slideIn .3s ease;
+  transition: border-color .2s;
+}
+.order-ticket.status-pending  { border-left: 3px solid #f0a500; }
+.order-ticket.status-preparing{ border-left: 3px solid #4caf50; }
+.order-ticket.status-done     { border-left: 3px solid var(--border); opacity: .7; }
+
+@keyframes slideIn {
+  from { opacity:0; transform: translateY(-8px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.ticket-id {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+.ticket-table { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+.ticket-time  { color: var(--muted); font-size: .75rem; }
+
+.ticket-items {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin-bottom: 14px;
+}
+.ticket-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: .87rem;
+}
+.ticket-item-price { color: var(--gold); }
+
+.ticket-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ticket-total { font-weight: 700; font-size: .95rem; }
+
+.status-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  transition: all .2s;
+}
+.status-pending   { background: #3d2a0d; color: #f0a500; }
+.status-preparing { background: #0d3320; color: #4caf50; }
+.status-done      { background: var(--border); color: var(--muted); cursor: default; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 500px) {
+  .login-box { padding: 32px 20px; }
+}

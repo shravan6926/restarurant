@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Spice & Soul</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar">
+  <div class="nav-logo">Spice <span>&</span> Soul</div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="menu-veg.html">Veg Menu</a></li>
+    <li><a href="menu-nonveg.html">Non-Veg Menu</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart-btn active">
+    🛒 Cart
+    <span class="cart-badge" id="cartBadge">0</span>
+  </a>
+</nav>
+
+<!-- ══════════════ CART CONTENT ══════════════ -->
+<div class="page-wrapper">
+  <h1 style="font-family:'Playfair Display',serif;color:var(--gold);margin-bottom:28px;font-size:2rem">
+    🛒 Your Cart
+  </h1>
+  <div id="cartContent"></div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">Spice <span style="font-style:italic">&</span> Soul</div>
+  <p>12, Gandhi Road, Chittoor, Andhra Pradesh</p>
+  <p style="margin-top:6px">© 2026 Spice & Soul. All rights reserved.</p>
+  <br>
+  <a href="chef-login.html" class="staff-link">🔒 Staff Login</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/cart.js"></script>
+</body>
+</html>

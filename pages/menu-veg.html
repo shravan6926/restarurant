@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veg Menu — Spice & Soul</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar">
+  <div class="nav-logo">Spice <span>&</span> Soul</div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="menu-veg.html" class="active">Veg Menu</a></li>
+    <li><a href="menu-nonveg.html">Non-Veg Menu</a></li>
+  </ul>
+  <a href="cart.html" class="nav-cart-btn">
+    🛒 Cart
+    <span class="cart-badge" id="cartBadge">0</span>
+  </a>
+</nav>
+
+<!-- ══════════════ MENU HERO ══════════════ -->
+<div class="menu-hero">
+  <div class="menu-hero-tag tag-veg">🌿 100% Vegetarian</div>
+  <h1>Vegetarian Menu</h1>
+  <p>Pure veg dishes crafted with fresh ingredients — prepared in a dedicated veg kitchen</p>
+</div>
+
+<!-- ══════════════ MENU CONTENT ══════════════ -->
+<div class="page-wrapper">
+
+  <!-- Switch to Non-Veg banner -->
+  <div class="switch-banner">
+    <p>🍗 Looking for <strong>Non-Veg dishes</strong>?</p>
+    <a href="menu-nonveg.html" class="btn-outline" style="font-size:.82rem;padding:8px 18px">
+      Switch to Non-Veg Menu →
+    </a>
+  </div>
+
+  <!-- Category filter buttons -->
+  <div class="category-bar" id="categoryBar"></div>
+
+  <!-- Menu items grid -->
+  <div class="menu-grid" id="menuGrid"></div>
+
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">Spice <span style="font-style:italic">&</span> Soul</div>
+  <p>12, Gandhi Road, Chittoor, Andhra Pradesh</p>
+  <p style="margin-top:6px">© 2026 Spice & Soul. All rights reserved.</p>
+  <br>
+  <a href="chef-login.html" class="staff-link">🔒 Staff Login</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- ⚠️ Order matters: data first, then main, then menu -->
+<script src="../js/data.js"></script>
+<script>
+  // Tell menu.js which menu type to load
+  const menuType = 'veg'
+</script>
+<script src="../js/main.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>
